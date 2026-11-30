@@ -1,0 +1,17 @@
+project:
+  churn_horizon_days: 30
+  forecast_horizon_days: 7
+  demand_lags: [7, 14, 30]
+  rolling_windows: [7, 14, 30]
+
+etl:
+  page_size: 500
+  lookback_days: 3
+  raw_directory: data/raw
+  processed_directory: data/processed
+
+modeling:
+  random_seed: 42
+  test_fraction: 0.2
+  churn_threshold: 0.5
+
