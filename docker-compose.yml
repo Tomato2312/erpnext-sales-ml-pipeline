@@ -1,0 +1,42 @@
+services:
+  analytics-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: erpnext_ml
+      POSTGRES_USER: erpnext_ml
+      POSTGRES_PASSWORD: erpnext_ml
+    ports:
+      - "5432:5432"
+    volumes:
+      - analytics_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erpnext_ml -d erpnext_ml"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    depends_on:
+      analytics-db:
+        condition: service_healthy
+
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "src/erpnext_sales_ml/dashboard/app.py", "--server.address=0.0.0.0"]
+    env_file: .env
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  analytics_data:
