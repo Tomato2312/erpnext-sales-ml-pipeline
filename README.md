@@ -142,7 +142,3 @@ The staged implementation plan is in [docs/roadmap.md](docs/roadmap.md). The fir
 - Use a dedicated least-privilege ERPNext API user.
 - Avoid copying customer PII into analytical tables unless it is required.
 - Treat generated predictions as decision support, not automatic business actions, until validated.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
